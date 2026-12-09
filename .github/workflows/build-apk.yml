@@ -1,0 +1,53 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Cordova
+        run: npm install -g cordova
+
+      - name: Create Cordova project
+        run: |
+          cordova create CheetahRescue com.devilpro.cheetahrescue "Cheetah College Rescue"
+          rm -rf CheetahRescue/www/*
+          cp -r index.html css js README.md CheetahRescue/www/
+          ls -la CheetahRescue/www/
+
+      - name: Add Android platform
+        working-directory: CheetahRescue
+        run: cordova platform add android
+
+      - name: Build Debug APK
+        working-directory: CheetahRescue
+        run: cordova build android --debug -- --gradleArg=-Dorg.gradle.daemon=false
+
+      - name: Find APK
+        run: find CheetahRescue/platforms/android -name "*.apk" || true
+
+      - name: Upload APK as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cheetah-College-Rescue-APK
+          path: CheetahRescue/platforms/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
