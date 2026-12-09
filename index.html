@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Cheetah College Rescue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="480" height="720"></canvas>
+
+    <div id="ui">
+      <div id="rescued">Students Safe: 0/12</div>
+      <div id="status">Find the students!</div>
+      <div id="cheetah-status">Cheetah: Not Rescued</div>
+    </div>
+
+    <div id="overlay">
+      <h1>CHEETAH COLLEGE RESCUE</h1>
+      <p>A cheetah has entered the top college!</p>
+      <div class="story">
+        You are a hunter.<br>
+        1. Evacuate all students to the rooftop<br>
+        2. Safely rescue the cheetah
+      </div>
+      <div class="controls">
+        <b>Move:</b> Arrow Keys / WASD or Drag<br>
+        <b>Action:</b> Space / Tap near student or cheetah
+      </div>
+      <button id="start-btn">START MISSION</button>
+    </div>
+
+    <div id="win-screen" style="display:none;">
+      <h1>MISSION SUCCESS!</h1>
+      <p>All students are safe on the roof</p>
+      <p>Cheetah has been safely rescued</p>
+      <button id="restart-btn">PLAY AGAIN</button>
+    </div>
+
+    <div id="game-over" style="display:none;">
+      <h1>MISSION FAILED</h1>
+      <p id="fail-reason">The cheetah got too stressed...</p>
+      <button id="retry-btn">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
